@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>ParkSmartZG</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+  <h1>ESP simulator</h1>
+
+  <div style="margin-bottom:20px">
+
+    <p class="subtitle">Izaberi parking na kojem želiš simulirati ESP (npr. FER 002), (napomena: 001 na feru je mrvicu
+      pokvaren, na
+      Areni
+      005)</p>
+
+    <div id="successMessage"></div>
+    <div class="config-card">
+      <select id="locationSelect">
+        <option value="FER_parking">
+          FER Parking
+        </option>
+
+        <option value="Arena_Centar_parking">
+          Arena Centar
+        </option>
+      </select>
+
+      <select id="spotSelect">
+      </select>
+
+      <button onclick="changeSpot()">
+        Simuliraj parking mjesto
+      </button>
+    </div>
+
+
+  </div>
+
+  <div id="statusCard" class="status-card green">slobodno</div>
+
+  <div class="info">
+    <div class="box">
+      <h3>Rampa</h3>
+      <div id="rampText">spuštena</div>
+    </div>
+
+    <div class="box">
+      <h3>Distanca</h3>
+      <div id="distanceText">100</div>
+    </div>
+  </div>
+
+  <div class="controls">
+
+    <button onclick="action('/arrived')">PARKIRAJ AUTO</button>
+
+    <button onclick="action('/left')">SKLONI AUTO</button>
+
+    <button onclick="action('/ramp-up')">Rampa gore (debug)</button>
+
+    <button onclick="action('/ramp-down')">Rampa dolje (debug)</button>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
